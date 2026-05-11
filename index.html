@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Support Ticketing UI</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Sidebar -->
+      <nav class="sidebar">
+        <div class="logo">Customer Desk</div>
+        <ul class="nav-links">
+          <li class="active">All Tickets</li>
+          <li>Assigned to me</li>
+          <li>Resolved</li>
+          <li>Trash</li>
+        </ul>
+      </nav>
+
+      <!-- Ticket List -->
+      <section class="ticket-list-panel">
+        <div class="panel-header">
+          <h2>Tickets</h2>
+          <div class="filters">
+            <select>
+              <option>Status: All</option>
+              <option>Open</option>
+              <option>Pending</option>
+              <option>Closed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ticket-item active">
+          <div class="ticket-info">
+            <span class="priority high">High</span>
+            <span class="ticket-id">#1024</span>
+          </div>
+          <h3>Payment Error</h3>
+          <p>User unable to complete checkout via Stripe...</p>
+          <span class="timestamp">2 mins ago</span>
+        </div>
+
+        <div class="ticket-item">
+          <div class="ticket-info">
+            <span class="priority medium">Medium</span>
+            <span class="ticket-id">#1023</span>
+          </div>
+          <h3>Account Access Issue</h3>
+          <p>Login credentials not being recognized on mobile...</p>
+          <span class="timestamp">1 hour ago</span>
+        </div>
+
+        <div class="ticket-item">
+          <div class="ticket-info">
+            <span class="priority low">Low</span>
+            <span class="ticket-id">#1022</span>
+          </div>
+          <h3>Feature Request: Dark Mode</h3>
+          <p>Customer is asking for a dark theme...</p>
+          <span class="timestamp">5 hours ago</span>
+        </div>
+      </section>
+
+      <!-- Conversation Preview -->
+      <main class="conversation-view">
+        <header class="chat-header">
+          <div class="user-meta">
+            <h2>Payment Error</h2>
+            <p>
+              Reported by: <strong>Eze Daniel</strong> (Eze738.dn@gmail.com)
+            </p>
+          </div>
+          <div class="actions">
+            <button class="btn btn-resolve">Resolve Ticket</button>
+          </div>
+        </header>
+
+        <div class="chat-history">
+          <div class="message incoming">
+            <div class="bubble">
+              Every time I try to hit "Pay Now", the screen just spins and then
+              says "Error 500". Please help!
+            </div>
+            <span class="msg-time">10:45 AM</span>
+          </div>
+
+          <div class="message outgoing">
+            <div class="bubble">
+              Hi Eze, I'm looking into this. Could you let me know which browser
+              you are using?
+            </div>
+            <span class="msg-time">10:50 AM</span>
+          </div>
+        </div>
+
+        <footer class="reply-area">
+          <textarea placeholder="Type your reply here..."></textarea>
+          <div class="reply-actions">
+            <button class="btn btn-primary">Send Reply</button>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

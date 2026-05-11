@@ -1,0 +1,279 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Variables */
+:root {
+  --bg-light: #f8f9fa;
+  --border-color: #e0e0e0;
+  --primary-blue: #007bff;
+  --sidebar-bg: #1a1d21;
+  --high-priority: red;
+  --medium-priority: #ffa500;
+  --low-priority: green;
+  --bgc: #f1f3f5;
+  --text-main: #111;
+  --text-muted: #666;
+}
+
+/* Dark mode (safe text-only changes handled separately) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-light: #1a1d21;
+    --border-color: #ffffff22;
+    --primary-blue: #4dabf7;
+    --sidebar-bg: #121416;
+    --bgc: #343a40;
+    --text-main: #fff;
+    --text-muted: #8d8a8a;
+  }
+
+  body,
+  .ticket-item h3,
+  .ticket-item p,
+  .chat-header,
+  .chat-history,
+  .panel-header,
+  .conversation-view,
+  textarea {
+    color: #ffffff;
+  }
+
+  .msg-time {
+    color: var(--text-muted);
+  }
+}
+
+/* Body */
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--bg-light);
+  color: #111;
+}
+
+/* Main Container */
+.app-container {
+  display: flex;
+  height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 240px;
+  background-color: var(--sidebar-bg);
+  color: white;
+  padding: 20px;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--primary-blue);
+  margin-bottom: 30px;
+}
+
+/* Sidebar Links */
+.nav-links {
+  list-style: none;
+}
+
+.nav-links li {
+  padding: 12px;
+  margin-bottom: 5px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: white;
+  transition: 0.3s;
+}
+
+.nav-links li:hover {
+  background-color: white;
+  color: black;
+}
+
+.nav-links li.active {
+  background-color: #343a40;
+  color: white;
+}
+
+/* Ticket List */
+.ticket-list-panel {
+  width: 350px;
+  background-color: var(--bgc);
+  border-right: 1px solid var(--border-color);
+  overflow-y: auto;
+}
+
+.panel-header {
+  padding: 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.ticket-item {
+  padding: 20px;
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+}
+
+.ticket-item:hover {
+  background-color: #d1d2d4;
+  color: black;
+}
+
+.ticket-item.active {
+  border-left: 4px solid var(--primary-blue);
+}
+
+/* Ticket text */
+.ticket-item h3 {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.ticket-item p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* Conversation View */
+.conversation-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bgc);
+}
+
+/* Header */
+.chat-header {
+  padding: 20px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Chat history */
+.chat-history {
+  flex: 1;
+  padding: 30px;
+  overflow-y: auto;
+  background-color: var(--bgc);
+}
+
+/* Messages */
+.message {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+/* Alignment fix */
+.incoming {
+  align-items: flex-start;
+}
+
+.outgoing {
+  align-items: flex-end;
+}
+
+.bubble {
+  max-width: 60%;
+  padding: 12px 18px;
+  border-radius: 18px;
+  font-size: 15px;
+  line-height: 1.4;
+  display: inline-block;
+}
+
+.incoming .bubble {
+  background-color: var(--bgc);
+  color: var();
+}
+
+.outgoing .bubble {
+  background-color: var(--primary-blue);
+  color: white;
+}
+
+/* Time */
+.msg-time {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 5px;
+}
+
+/* Reply Area */
+.reply-area {
+  padding: 20px;
+  border-top: 1px solid var(--border-color);
+}
+
+textarea {
+  width: 100%;
+  height: 80px;
+  padding: 15px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  resize: none;
+  font-size: 15px;
+  display: block;
+}
+
+/* Reply buttons right alignment */
+.reply-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* Buttons */
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-primary {
+  background-color: var(--primary-blue);
+  color: white;
+}
+
+.btn-resolve {
+  background-color: #6c757d;
+  color: white;
+}
+
+/* Priority */
+/* Priority Badge Base */
+.priority {
+  padding: 4px 10px;
+  border-radius: 12px;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+
+  /* LIFT EFFECT */
+  display: inline-block;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Priority Colors */
+.high {
+  background: red;
+}
+
+.medium {
+  background: #ffa500;
+}
+
+.low {
+  background: green;
+}
